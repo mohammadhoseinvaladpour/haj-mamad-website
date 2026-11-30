@@ -25,7 +25,20 @@ footer{text-align:center;padding:25px;background:#191919;color:#aaa}
 </style>
 </head>
 <body>
-<header><div class="logo">HAJ MAMAD 👑</div></header>
+<nav id="top" style="background:#090909;border-bottom:2px solid #d8b66d;padding:15px 10px;position:sticky;top:0;z-index:999;text-align:center">
+  <div style="color:#d8b66d;font-size:20px;font-weight:bold;margin-bottom:12px">
+    👑 HAJ MAMAD
+  </div>
+  <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:18px">
+    <a href="#top" style="color:#d8b66d;text-decoration:none">خانه</a>
+    <a href="#videos" style="color:#d8b66d;text-decoration:none">ویدیوها</a>
+    <a href="#gallery" style="color:#d8b66d;text-decoration:none">گالری</a>
+    <a href="#ai-tools" style="color:#d8b66d;text-decoration:none">ابزارها</a>
+    <a href="#contact" style="color:#d8b66d;text-decoration:none">ارتباط با ما</a>
+  </div>
+</nav>
+
+  <header><div class="logo">HAJ MAMAD 👑</div></header>
 <div class="hero">
 <img class="banner" src="haj-mamad-banner.png" alt="بنر حاج ممد">
 <h1>خوش اومدین رفقا!</h1>
@@ -49,7 +62,7 @@ footer{text-align:center;padding:25px;background:#191919;color:#aaa}
 </section>
 <footer>© 2026 HAJ MAMAD | تمام حقوق محفوظ است</footer>
 
-<section style="padding:35px 15px;text-align:center;background:#101010;color:white">
+<section id="videos" style="padding:35px 15px;text-align:center;background:#101010;color:white">
   <h2 style="color:#d8b66d">🎬 جدیدترین ویدیوهای حاج ممد</h2>
   <p>آخرین ویدیوهای کانال ما</p>
   <div style="max-width:850px;margin:auto">
@@ -86,7 +99,7 @@ footer{text-align:center;padding:25px;background:#191919;color:#aaa}
   </a>
 </section>
 
-<section style="background:#101010;color:white;padding:45px 20px;text-align:center">
+<section id="contact" style="background:#101010;color:white;padding:45px 20px;text-align:center">
   <h2 style="color:#d8b66d;font-size:30px">ارتباط با ما 📩</h2>
 
   <p style="color:#ddd;line-height:2">
@@ -196,7 +209,7 @@ const observer = new IntersectionObserver(entries => {
 revealItems.forEach(item => observer.observe(item));
 </script>
 
-<section style="background:#101010;color:white;padding:50px 20px;text-align:center">
+<section id="gallery" style="background:#101010;color:white;padding:50px 20px;text-align:center">
   <h2 style="color:#d8b66d;font-size:30px">
     🎬 گالری آثار حاج ممد
   </h2>
@@ -353,6 +366,5 @@ function copyHajTool() {
   }
 }
 </script>
-
 </body>
 </html>
