@@ -22,14 +22,34 @@ section{text-align:center;padding:35px 15px}
 h2{color:#d8b66d}
 .btn{display:inline-block;background:#d8b66d;color:#111;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold;margin:10px}
 footer{text-align:center;padding:25px;background:#191919;color:#aaa}
+@media (max-width: 600px) {
+  #menuToggle {
+    display: inline-block !important;
+  }
+
+  #navLinks {
+    display: none !important;
+    flex-direction: column;
+    gap: 14px !important;
+    padding-top: 15px;
+  }
+
+  #navLinks.open {
+    display: flex !important;
+  }
+}
 </style>
 </head>
 <body>
 <nav id="top" style="background:#090909;border-bottom:2px solid #d8b66d;padding:15px 10px;position:sticky;top:0;z-index:999;text-align:center">
+ <button id="menuToggle" onclick="toggleMenu()"
+style="display:none;background:#d8b66d;color:#111;border:0;padding:10px 16px;border-radius:8px;font-size:22px;cursor:pointer">
+☰
+</button>
   <div style="color:#d8b66d;font-size:20px;font-weight:bold;margin-bottom:12px">
     👑 HAJ MAMAD
   </div>
-  <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:18px">
+  <div id="navLinks" style="display:flex;justify-content:center;flex-wrap:wrap;gap:18px">
     <a href="#top" style="color:#d8b66d;text-decoration:none">خانه</a>
     <a href="#videos" style="color:#d8b66d;text-decoration:none">ویدیوها</a>
     <a href="#gallery" style="color:#d8b66d;text-decoration:none">گالری</a>
@@ -364,6 +384,16 @@ function copyHajTool() {
   } else {
     alert("لطفاً متن را دستی کپی کن.");
   }
+}
+</script>
+<script>
+function toggleMenu() {
+  const links = document.getElementById("navLinks");
+  const button = document.getElementById("menuToggle");
+
+  links.classList.toggle("open");
+
+  button.textContent = links.classList.contains("open") ? "✕" : "☰";
 }
 </script>
 </body>
