@@ -230,5 +230,42 @@ revealItems.forEach(item => observer.observe(item));
   </a>
 </section>
 
+<section style="background:#101010;color:white;padding:45px 20px;text-align:center">
+  <h2 style="color:#d8b66d;font-size:28px">
+    💬 پیشنهاد ویدیوهای بعدی
+  </h2>
+
+  <p style="color:#ccc;line-height:2">
+    دوست داری ویدیوی بعدی حاج ممد درباره چی باشه؟
+    پیشنهادت رو برامون بفرست!
+  </p>
+
+  <form action="https://api.web3forms.com/submit"
+        method="POST"
+        style="max-width:500px;margin:25px auto;text-align:right">
+
+    <input type="hidden" name="access_key"
+      value="97107ae9-c7ac-4d8f-a75d-c5d98b310484">
+
+    <input type="hidden" name="subject"
+      value="پیشنهاد جدید برای کانال حاج ممد">
+
+    <label>نام شما</label>
+    <input type="text" name="name" required
+      placeholder="نام خود را بنویسید"
+      style="width:100%;box-sizing:border-box;padding:13px;margin:10px 0 20px;border-radius:8px;border:1px solid #d8b66d">
+
+    <label>پیشنهاد شما</label>
+    <textarea name="message" required rows="5"
+      placeholder="موضوع ویدیوی بعدی..."
+      style="width:100%;box-sizing:border-box;padding:13px;margin:10px 0 20px;border-radius:8px;border:1px solid #d8b66d"></textarea>
+
+    <button type="submit"
+      style="width:100%;background:#d8b66d;color:#111;padding:14px;border:0;border-radius:8px;font-weight:bold;font-size:16px">
+      ارسال پیشنهاد 🚀
+    </button>
+  </form>
+</section>
+
 </body>
 </html>
