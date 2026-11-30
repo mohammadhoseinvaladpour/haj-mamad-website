@@ -282,6 +282,30 @@ revealItems.forEach(item => observer.observe(item));
       <option value="prompt">🤖 پرامپت‌ساز هوش مصنوعی</option>
       <option value="title">🚀 عنوان و هشتگ یوتیوب</option>
     </select>
+    <div id="promptSettings" style="margin-top:18px">
+  <label>🎬 سبک تصویر یا ویدیو:</label>
+  <select id="promptStyle" style="width:100%;padding:13px;margin:10px 0;background:#181818;color:white;border:1px solid #d8b66d;border-radius:8px">
+    <option value="Cinematic">سینمایی</option>
+    <option value="Realistic">واقع‌گرایانه</option>
+    <option value="3D Animation">انیمیشن سه‌بعدی</option>
+    <option value="Anime">انیمه</option>
+    <option value="Horror">ترسناک</option>
+    <option value="Comedy">طنز</option>
+  </select>
+
+  <label>📐 نسبت تصویر:</label>
+  <select id="promptRatio" style="width:100%;padding:13px;margin:10px 0;background:#181818;color:white;border:1px solid #d8b66d;border-radius:8px">
+    <option value="16:9">16:9 افقی</option>
+    <option value="9:16">9:16 عمودی (Shorts)</option>
+    <option value="1:1">1:1 مربعی</option>
+  </select>
+
+  <label>🌐 زبان پرامپت:</label>
+  <select id="promptLanguage" style="width:100%;padding:13px;margin:10px 0;background:#181818;color:white;border:1px solid #d8b66d;border-radius:8px">
+    <option value="English">انگلیسی</option>
+    <option value="Persian">فارسی</option>
+  </select>
+</div>
 
     <button onclick="makeHajTool()" style="width:100%;padding:15px;background:#d8b66d;color:#111;border:0;border-radius:10px;font-weight:bold;font-size:16px">
       ساخت محتوا ✨
@@ -308,8 +332,8 @@ function makeHajTool() {
 
   const templates = {
     caption: "یک کپشن جذاب برای ویدیویی درباره «" + topic + "» بنویس. متن باید کوتاه، گیرا و مناسب یوتیوب باشد و در پایان مخاطب را به دیدن ویدیو دعوت کند.",
-    idea: "برای موضوع «" + topic + "» پنج ایده متفاوت و خلاقانه برای ویدیوی یوتیوب پیشنهاد بده. برای هر ایده یک توضیح کوتاه بنویس.",
-    prompt: "یک پرامپت حرفه‌ای و دقیق برای ساخت یک ویدیوی هوش مصنوعی درباره «" + topic + "» بنویس. جزئیات صحنه، نورپردازی، حرکت دوربین و سبک سینمایی را مشخص کن.",
+   idea: "برای موضوع «" + topic + "» پنج ایده متفاوت و خلاقانه برای ویدیوی یوتیوب پیشنهاد بده. برای هر ایده یک توضیح کوتاه بنویس.",
+  prompt: "Create a professional " + document.getElementById("promptStyle").value + " AI video prompt about " + topic + ". Aspect ratio: " + document.getElementById("promptRatio").value + ". Language: " + document.getElementById("promptLanguage").value + ". Include detailed scene description, cinematic lighting, camera movement, atmosphere and visual details.", 
     title: "برای ویدیویی درباره «" + topic + "» ده عنوان جذاب یوتیوب و پانزده هشتگ مرتبط پیشنهاد بده."
   };
 
