@@ -267,5 +267,68 @@ revealItems.forEach(item => observer.observe(item));
   </form>
 </section>
 
+<section id="ai-tools" style="background:#090909;color:white;padding:45px 20px;text-align:center">
+  <h2 style="color:#d8b66d;font-size:28px">🤖 ابزارخانه هوش مصنوعی حاج ممد</h2>
+  <p style="color:#bbb;line-height:2">ابزارهای رایگان برای ساخت محتوای حرفه‌ای</p>
+
+  <div style="max-width:600px;margin:25px auto;text-align:right">
+    <label>موضوع ویدیوت رو بنویس:</label>
+    <textarea id="aiTopic" rows="4" placeholder="مثلاً: آینده هوش مصنوعی..." style="width:100%;box-sizing:border-box;padding:14px;margin:12px 0;background:#181818;color:white;border:1px solid #d8b66d;border-radius:10px"></textarea>
+
+    <label>انتخاب ابزار:</label>
+    <select id="aiType" style="width:100%;padding:14px;margin:12px 0;background:#181818;color:white;border:1px solid #d8b66d;border-radius:10px">
+      <option value="caption">✍️ تولید کپشن و متن</option>
+      <option value="idea">💡 ایده‌پرداز ویدیو</option>
+      <option value="prompt">🤖 پرامپت‌ساز هوش مصنوعی</option>
+      <option value="title">🚀 عنوان و هشتگ یوتیوب</option>
+    </select>
+
+    <button onclick="makeHajTool()" style="width:100%;padding:15px;background:#d8b66d;color:#111;border:0;border-radius:10px;font-weight:bold;font-size:16px">
+      ساخت محتوا ✨
+    </button>
+
+    <div id="aiResult" style="display:none;margin-top:22px;padding:18px;background:#181818;border:1px solid #d8b66d;border-radius:10px">
+      <h3 style="color:#d8b66d">نتیجه آماده شد</h3>
+      <p id="aiOutput" style="white-space:pre-wrap;line-height:2;color:white"></p>
+      <button onclick="copyHajTool()" style="padding:12px 20px;background:#d8b66d;border:0;border-radius:8px;font-weight:bold">
+        کپی نتیجه 📋
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+function makeHajTool() {
+  const topic = document.getElementById("aiTopic").value.trim();
+  const type = document.getElementById("aiType").value;
+  if (!topic) {
+    alert("اول موضوع ویدیوت رو بنویس!");
+    return;
+  }
+
+  const templates = {
+    caption: "یک کپشن جذاب برای ویدیویی درباره «" + topic + "» بنویس. متن باید کوتاه، گیرا و مناسب یوتیوب باشد و در پایان مخاطب را به دیدن ویدیو دعوت کند.",
+    idea: "برای موضوع «" + topic + "» پنج ایده متفاوت و خلاقانه برای ویدیوی یوتیوب پیشنهاد بده. برای هر ایده یک توضیح کوتاه بنویس.",
+    prompt: "یک پرامپت حرفه‌ای و دقیق برای ساخت یک ویدیوی هوش مصنوعی درباره «" + topic + "» بنویس. جزئیات صحنه، نورپردازی، حرکت دوربین و سبک سینمایی را مشخص کن.",
+    title: "برای ویدیویی درباره «" + topic + "» ده عنوان جذاب یوتیوب و پانزده هشتگ مرتبط پیشنهاد بده."
+  };
+
+  document.getElementById("aiOutput").textContent =
+    templates[type] + "\n\n— HAJ MAMAD AI";
+  document.getElementById("aiResult").style.display = "block";
+}
+
+function copyHajTool() {
+  const result = document.getElementById("aiOutput").textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(result)
+      .then(() => alert("کپی شد!"))
+      .catch(() => alert("لطفاً متن را دستی کپی کن."));
+  } else {
+    alert("لطفاً متن را دستی کپی کن.");
+  }
+}
+</script>
+
 </body>
 </html>
