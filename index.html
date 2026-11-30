@@ -104,5 +104,53 @@ footer{text-align:center;padding:25px;background:#191919;color:#aaa}
   </p>
 </section>
 
+<a href="#top" id="backToTop" aria-label="بازگشت به بالای صفحه">↑</a>
+
+<style>
+html {
+  scroll-behavior: smooth;
+}
+
+#backToTop {
+  position: fixed;
+  bottom: 22px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  background: #d8b66d;
+  color: #111;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: bold;
+  text-decoration: none;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: all .3s ease;
+}
+
+#backToTop.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+</style>
+
+<script>
+const topButton = document.getElementById("backToTop");
+
+window.addEventListener("scroll", function() {
+  if (window.scrollY > 300) {
+    topButton.classList.add("show");
+  } else {
+    topButton.classList.remove("show");
+  }
+});
+</script>
+
 </body>
 </html>
